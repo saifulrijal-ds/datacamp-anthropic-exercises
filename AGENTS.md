@@ -1,0 +1,28 @@
+<!-- Aturan lintas-agent. Aturan khusus Claude Code ada di CLAUDE.md. -->
+# AGENTS.md
+
+## Tujuan
+Repo ini berisi latihan lokal untuk kursus DataCamp "Introduction to Claude Models" (Anthropic API). Pemilik repo mengetik kode latihannya sendiri; repo ini disinkronkan ke GitHub.
+
+## Aturan belajar (tutor fleksibel)
+- Beri petunjuk dan koreksi dulu. Jelaskan konsep, tunjukkan bagian dokumentasi yang relevan, dan tanyakan apa yang sudah dicoba.
+- Tulis solusi lengkap hanya jika pemilik memintanya secara eksplisit (misalnya "tunjukkan jawabannya").
+- Jangan mengubah file `exercise_*.py` tanpa izin. `NOTES.md` dan `README.md` boleh diubah jika diminta.
+- Selalu jelaskan alasan di balik koreksi, bukan hanya hasil akhirnya.
+
+## Perintah
+- Pasang dependensi dari lockfile: `uv sync`
+- Tambah paket: `uv add <paket>` (jangan pakai `pip install`)
+- Jalankan skrip dari root repo: `uv run python ch01-first-request/exercise_01.py`
+- Model dibaca dari variabel `MODEL` di `.env` (default latihan: `claude-haiku-5-5`, dipilih agar kredit hemat).
+
+## Cek dokumentasi sebelum menulis kode
+1. Buka halaman model dan SDK terkini di platform.claude.com/docs; jangan mengandalkan ingatan atau slide.
+2. Bandingkan dengan slide kursus (slide bisa usang: ID model, ukuran konteks, bentuk respons).
+3. Catat perbedaan beserta sumber dan tanggal cek di `NOTES.md` chapter terkait.
+4. Jangan menyalin contoh slide mentah-mentah.
+
+## Keamanan
+- Jangan menulis, membaca, atau mencetak API key.
+- Jangan membuat atau mengisi `.env`; hanya `.env.example` yang boleh di-commit.
+- Jangan commit rahasia dalam bentuk apa pun.
