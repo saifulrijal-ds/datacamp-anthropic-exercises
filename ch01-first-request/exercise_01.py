@@ -14,18 +14,28 @@ from dotenv import load_dotenv
 load_dotenv(override=True)
 
 MODEL = os.getenv("MODEL", "claude-haiku-5-5")
-MAX_TOKENS = 300
+MAX_TOKENS = 16000
+PROMPT = "What capabilities make Claude well-suited for enterprise applications?"
 
 
 def extract_text(response: anthropic.types.Message) -> str:
     """Return Claude's answer text from `response`.
 
-    TODO (you): don't assume `response.content[0]` is a text block.
-    Hint 1: every block has a `type` attribute; pick the blocks of type "text".
-    Hint 2: if there is no "text" block (e.g. stop_reason == "max_tokens"),
-    return a clear message: don't crash and don't return an empty string.
+    `response.content` can hold several blocks (e.g. a thinking block before
+    the text), so search for the first non-empty "text" block instead of
+    assuming `content[0]`. If there is none, return a message that explains
+    why, based on `stop_reason`.
     """
-    raise NotImplementedError("TODO: implement extract_text")
+    for block in response.content:
+        if block.type == "text" and block.text:
+            return block.text
+
+    if response.stop_reason == "max_tokens":
+        return (
+            "Model stopped before completing the response. "
+            f"Increase MAX_TOKENS. Stop reason: {response.stop_reason}"
+        )
+    return f"No text in the response. Stop reason: {response.stop_reason}"
 
 
 def main() -> None:
@@ -36,13 +46,23 @@ def main() -> None:
         )
     client = anthropic.Anthropic()
 
-    # TODO (you): send the first prompt with client.messages.create(...)
-    #   - model=MODEL, max_tokens=MAX_TOKENS
-    #   - messages: one "user" message (e.g. summarize Claude's benefits in one sentence)
-    response = None  # replace with the result of client.messages.create(...)
+    try:
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=MAX_TOKENS,
+            messages=[{"role": "user", "content": PROMPT}],
+        )
+    except anthropic.NotFoundError:
+        raise SystemExit("Model not found")
+    except anthropic.APIStatusError as e:
+        raise SystemExit(f"API status error. {e}")
+    except anthropic.APIConnectionError as e:
+        raise SystemExit(f"API connection error. {e}")
+    except Exception as e:
+        raise SystemExit(f"Error: {e}")
 
     print(extract_text(response))
-    print("stop_reason:", response.stop_reason)  # TODO: print once response is set
+    print("stop_reason:", response.stop_reason)
     print("usage:", response.usage)
 
 
