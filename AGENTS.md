@@ -18,8 +18,8 @@ Repo ini berisi latihan lokal untuk kursus DataCamp "Introduction to Claude Mode
 
 ## Cek dokumentasi sebelum menulis kode
 1. Buka halaman model dan SDK terkini di platform.claude.com/docs; jangan mengandalkan ingatan atau slide.
-2. Bandingkan dengan slide kursus (slide bisa usang: ID model, ukuran konteks, bentuk respons).
-3. Catat perbedaan beserta sumber dan tanggal cek di `NOTES.md` chapter terkait.
+2. Pakai slide kursus untuk konsepnya saja; detail seperti ID model, ukuran konteks, harga, dan bentuk respons bisa usang.
+3. Tulis informasi terkini beserta sumber dan tanggal cek di `NOTES.md` chapter terkait, disusun per topik. Tidak perlu tabel perbandingan slide vs dokumentasi.
 4. Jangan menyalin contoh slide mentah-mentah.
 
 ## Keamanan
