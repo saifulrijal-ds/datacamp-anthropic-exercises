@@ -9,6 +9,7 @@ Repo ini berisi latihan lokal untuk kursus DataCamp "Introduction to Claude Mode
 - Tulis solusi lengkap hanya jika pemilik memintanya secara eksplisit (misalnya "tunjukkan jawabannya").
 - Jangan mengubah file `exercise_*.py` tanpa izin. `README.md` boleh diubah jika diminta. `NOTES.md` boleh diperbarui saat cek dokumentasi (lihat bagian di bawah) atau jika diminta.
 - Tulis `NOTES.md` dalam bahasa Indonesia; istilah teknis dan kode tetap bahasa Inggris.
+- Kode, komentar, docstring, dan pesan di script ditulis dalam bahasa Inggris.
 - Selalu jelaskan alasan di balik koreksi, bukan hanya hasil akhirnya.
 
 ## Perintah

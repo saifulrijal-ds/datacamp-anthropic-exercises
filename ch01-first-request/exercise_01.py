@@ -1,6 +1,6 @@
-"""Exercise 01: request pertama ke Anthropic API (DataCamp, Chapter 1).
+"""Exercise 01: first request to the Anthropic API (DataCamp, Chapter 1).
 
-Jalankan dari root repo:
+Run from the repo root:
     uv run python ch01-first-request/exercise_01.py
 """
 
@@ -9,8 +9,8 @@ import os
 import anthropic
 from dotenv import load_dotenv
 
-# override=True: nilai di .env mengalahkan variabel environment sistem
-# (default-nya False dan diam-diam mengabaikan .env).
+# override=True: values in .env win over system environment variables
+# (the default is False, which silently ignores .env).
 load_dotenv(override=True)
 
 MODEL = os.getenv("MODEL", "claude-haiku-5-5")
@@ -18,31 +18,31 @@ MAX_TOKENS = 300
 
 
 def extract_text(response: anthropic.types.Message) -> str:
-    """Kembalikan teks jawaban Claude dari `response`.
+    """Return Claude's answer text from `response`.
 
-    TODO (kamu): jangan berasumsi `response.content[0]` adalah blok teks.
-    Petunjuk 1: tiap blok punya atribut `type`; pilih blok bertipe "text".
-    Petunjuk 2: kalau tidak ada blok "text" (mis. stop_reason == "max_tokens"),
-    kembalikan pesan yang jelas, jangan crash dan jangan string kosong.
+    TODO (you): don't assume `response.content[0]` is a text block.
+    Hint 1: every block has a `type` attribute; pick the blocks of type "text".
+    Hint 2: if there is no "text" block (e.g. stop_reason == "max_tokens"),
+    return a clear message: don't crash and don't return an empty string.
     """
-    raise NotImplementedError("TODO: isi extract_text")
+    raise NotImplementedError("TODO: implement extract_text")
 
 
 def main() -> None:
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise SystemExit(
-            "ANTHROPIC_API_KEY belum diisi. Salin .env.example menjadi .env "
-            "(lewat editor), lalu isi key-nya."
+            "ANTHROPIC_API_KEY is not set. Copy .env.example to .env "
+            "(in your editor), then fill in the key."
         )
     client = anthropic.Anthropic()
 
-    # TODO (kamu): kirim prompt pertama dengan client.messages.create(...)
+    # TODO (you): send the first prompt with client.messages.create(...)
     #   - model=MODEL, max_tokens=MAX_TOKENS
-    #   - messages: satu pesan "user" (mis. ringkas manfaat Claude dalam satu kalimat)
-    response = None  # ganti dengan hasil client.messages.create(...)
+    #   - messages: one "user" message (e.g. summarize Claude's benefits in one sentence)
+    response = None  # replace with the result of client.messages.create(...)
 
     print(extract_text(response))
-    print("stop_reason:", response.stop_reason)  # TODO: cetak setelah response terisi
+    print("stop_reason:", response.stop_reason)  # TODO: print once response is set
     print("usage:", response.usage)
 
 
