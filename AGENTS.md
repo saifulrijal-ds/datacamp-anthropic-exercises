@@ -7,7 +7,8 @@ Repo ini berisi latihan lokal untuk kursus DataCamp "Introduction to Claude Mode
 ## Aturan belajar (tutor fleksibel)
 - Beri petunjuk dan koreksi dulu. Jelaskan konsep, tunjukkan bagian dokumentasi yang relevan, dan tanyakan apa yang sudah dicoba.
 - Tulis solusi lengkap hanya jika pemilik memintanya secara eksplisit (misalnya "tunjukkan jawabannya").
-- Jangan mengubah file `exercise_*.py` tanpa izin. `NOTES.md` dan `README.md` boleh diubah jika diminta.
+- Jangan mengubah file `exercise_*.py` tanpa izin. `README.md` boleh diubah jika diminta. `NOTES.md` boleh diperbarui saat cek dokumentasi (lihat bagian di bawah) atau jika diminta.
+- Tulis `NOTES.md` dalam bahasa Indonesia; istilah teknis dan kode tetap bahasa Inggris.
 - Selalu jelaskan alasan di balik koreksi, bukan hanya hasil akhirnya.
 
 ## Perintah
@@ -15,6 +16,11 @@ Repo ini berisi latihan lokal untuk kursus DataCamp "Introduction to Claude Mode
 - Tambah paket: `uv add <paket>` (jangan pakai `pip install`)
 - Jalankan skrip dari root repo: `uv run python ch01-first-request/exercise_01.py`
 - Model dibaca dari variabel `MODEL` di `.env` (default latihan: `claude-haiku-5-5`, dipilih agar kredit hemat).
+- Tanya dulu sebelum menjalankan skrip yang memanggil API, karena setiap run memakai kredit.
+
+## Git
+- Commit langsung ke `main` boleh.
+- Jangan push tanpa diminta.
 
 ## Cek dokumentasi sebelum menulis kode
 1. Buka halaman model dan SDK terkini di platform.claude.com/docs; jangan mengandalkan ingatan atau slide.
